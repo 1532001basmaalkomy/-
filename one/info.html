@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="درس الرياضيات للصف الأول الابتدائي - تعلم العددان 3 و 4 مع أسئلة تفاعلية وتمارين">
+    <meta name="keywords" content="رياضيات, الصف الأول, العدد 3, العدد 4, تمارين رياضيات, أسئلة رياضيات">
+    <meta name="author" content="منصة التعليم">
+    <title>الرياضيات - العددان 3 و 4 | الصف الأول الابتدائي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 50px;
+            padding: 20px 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.3);
+            position: relative;
+        }
+
+        .lesson-number {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            color: #FF1493;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 3px solid #FF1493;
+        }
+
+        .header h1 {
+            color: #00CED1;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .number-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .number-card {
+            background: linear-gradient(135deg, #FFFF99 0%, #FFFF66 100%);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .number-card h2 {
+            color: #FF1493;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .image-box {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .number-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .writing-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .writing-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .dot-number {
+            font-size: 36px;
+            color: #888;
+        }
+
+        .dotted-number {
+            font-size: 36px;
+            color: #ccc;
+            letter-spacing: 5px;
+        }
+
+        .practice-boxes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .practice-box {
+            width: 60px;
+            height: 60px;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #666;
+            background: #fafafa;
+        }
+
+        .animal-images {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .animal-img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .question-section {
+            margin-top: 30px;
+        }
+
+        .question-header {
+            background: linear-gradient(135deg, #98D8C8 0%, #6BCF9E 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(107, 207, 158, 0.3);
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .question-box {
+            background: white;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .question-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #6BCF9E;
+        }
+
+        .question-box.selected {
+            background: #E8F5E9;
+            border-color: #4CAF50;
+        }
+
+        .answer-input {
+            width: 80px;
+            height: 60px;
+            font-size: 36px;
+            text-align: center;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            margin-top: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .answer-input:focus {
+            border-color: #2196F3;
+            box-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+        }
+
+        .answer-input.correct {
+            border-color: #4CAF50;
+            background: #E8F5E9;
+        }
+
+        .answer-input.incorrect {
+            border-color: #f44336;
+            background: #FFEBEE;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            min-height: 25px;
+        }
+
+        .connect-item {
+            transition: all 0.3s;
+        }
+
+        .connect-item.selected {
+            transform: scale(1.1);
+        }
+
+        .connect-item.selected>div {
+            border-color: #2196F3 !important;
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.5);
+        }
+
+        .instruction-box {
+            background: linear-gradient(135deg, #E8F4F8 0%, #B8E0F0 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 3px solid #4FC3F7;
+        }
+
+        .instruction-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .instruction-badge {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .instruction-text {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .action-button {
+            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(67, 160, 71, 0.3);
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto 0;
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 160, 71, 0.4);
+        }
+
+        .emoji {
+            font-size: 24px;
+            margin: 0 5px;
+        }
+
+        @media (max-width: 768px) {
+            .number-section {
+                grid-template-columns: 1fr;
+            }
+
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-number {
+                position: static;
+                transform: none;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="lesson-number">٣</div>
+            <h1>العددان 3 و 4</h1>
+        </header>
+
+        <section class="number-section">
+            <div class="number-card">
+                <h2>أربعة <span class="emoji">🎨</span></h2>
+                <div class="image-box">
+                    <div style="font-size: 60px;">🐦🐦🐦🐦</div>
+                </div>
+                <div class="number-display">٤</div>
+            </div>
+
+            <div class="number-card">
+                <h2>ثلاثة <span class="emoji">🦆</span></h2>
+                <div class="image-box">
+                    <div style="font-size: 60px;">🦆🦆🦆</div>
+                </div>
+                <div class="number-display">٣</div>
+            </div>
+        </section>
+
+        <section class="writing-section">
+            <h3 style="text-align: center; color: #2196F3; margin-bottom: 20px;">اكتب الأرقام بتتبع النقاط 🖱️</h3>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div
+                    style="display: inline-block; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); padding: 15px 30px; border-radius: 25px; box-shadow: 0 5px 15px rgba(255,165,0,0.3);">
+                    <span style="font-size: 24px; color: white; font-weight: bold;">⭐ النقاط: <span
+                            id="totalPoints">0</span> / 2</span>
+                </div>
+            </div>
+
+            <div class="writing-row">
+                <div class="animal-images">
+                    <span style="font-size: 40px;">🐥🐥🐥</span>
+                </div>
+                <div style="flex: 1; text-align: center; position: relative;">
+                    <canvas id="canvas3" width="350" height="200"
+                        style="border: 3px solid #2196F3; border-radius: 15px; background: white; cursor: crosshair;"></canvas>
+                    <div id="feedback3" style="margin-top: 10px; font-size: 18px; font-weight: bold; min-height: 30px;">
+                    </div>
+                    <button onclick="resetNumber('canvas3', 3)"
+                        style="margin-top: 10px; padding: 10px 25px; background: #ff5252; color: white; border: none; border-radius: 20px; cursor: pointer; font-size: 16px;">إعادة
+                        المحاولة 🔄</button>
+                </div>
+            </div>
+
+            <div class="writing-row" style="margin-top: 40px;">
+                <div class="animal-images">
+                    <span style="font-size: 40px;">🐦🐦🐦🐦</span>
+                </div>
+                <div style="flex: 1; text-align: center; position: relative;">
+                    <canvas id="canvas4" width="350" height="200"
+                        style="border: 3px solid #2196F3; border-radius: 15px; background: white; cursor: crosshair;"></canvas>
+                    <div id="feedback4" style="margin-top: 10px; font-size: 18px; font-weight: bold; min-height: 30px;">
+                    </div>
+                    <button onclick="resetNumber('canvas4', 4)"
+                        style="margin-top: 10px; padding: 10px 25px; background: #ff5252; color: white; border: none; border-radius: 20px; cursor: pointer; font-size: 16px;">إعادة
+                        المحاولة 🔄</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="question-section">
+            <div class="question-header">
+                أجيب <span class="emoji">💡</span>
+            </div>
+
+            <p style="text-align: center; margin-bottom: 20px; font-size: 18px; color: #555;">
+                <strong>اكتب العدد المناسب بالكيبورد:</strong>
+            </p>
+
+            <div class="questions-grid">
+                <div class="question-box">
+                    <div style="font-size: 50px; margin-bottom: 10px;">🐓🐓🐓🐓</div>
+                    <input type="number" class="answer-input" data-answer="4" min="1" max="9"
+                        onchange="checkAnswer(this)" placeholder="؟">
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-box">
+                    <div style="font-size: 50px; margin-bottom: 10px;">🐔🐔🐔</div>
+                    <input type="number" class="answer-input" data-answer="3" min="1" max="9"
+                        onchange="checkAnswer(this)" placeholder="؟">
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-box">
+                    <div style="font-size: 50px; margin-bottom: 10px;">🌺🌺🌺🌺</div>
+                    <input type="number" class="answer-input" data-answer="4" min="1" max="9"
+                        onchange="checkAnswer(this)" placeholder="؟">
+                    <div class="feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-top: 40px;">
+            <div class="question-header">
+                صل الصورة بالعدد المناسب <span class="emoji">🔗</span>
+            </div>
+
+            <svg id="connectionSVG"
+                style="position: absolute; width: 100%; height: 600px; pointer-events: none; z-index: 1;">
+            </svg>
+
+            <div
+                style="display: flex; justify-content: space-around; align-items: center; position: relative; z-index: 2; margin-top: 50px;">
+                <div style="display: flex; flex-direction: column; gap: 40px;">
+                    <div class="connect-item" data-value="4" onclick="selectItem(this, 'image')">
+                        <div
+                            style="font-size: 70px; background: white; padding: 20px; border-radius: 15px; border: 3px solid #ddd; cursor: pointer; transition: all 0.3s;">
+                            🍎🍎🍎🍎
+                        </div>
+                    </div>
+                    <div class="connect-item" data-value="3" onclick="selectItem(this, 'image')">
+                        <div
+                            style="font-size: 70px; background: white; padding: 20px; border-radius: 15px; border: 3px solid #ddd; cursor: pointer; transition: all 0.3s;">
+                            🕯️🕯️🕯️
+                        </div>
+                    </div>
+                    <div class="connect-item" data-value="4" onclick="selectItem(this, 'image')">
+                        <div
+                            style="font-size: 70px; background: white; padding: 20px; border-radius: 15px; border: 3px solid #ddd; cursor: pointer; transition: all 0.3s;">
+                            👗👗👗👗
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 40px;">
+                    <div class="connect-item" data-value="3" onclick="selectItem(this, 'number')">
+                        <div
+                            style="font-size: 80px; font-weight: bold; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); color: white; padding: 20px 40px; border-radius: 50%; border: 4px solid #FF8C00; cursor: pointer; transition: all 0.3s; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center;">
+                            ٣
+                        </div>
+                    </div>
+                    <div class="connect-item" data-value="4" onclick="selectItem(this, 'number')">
+                        <div
+                            style="font-size: 80px; font-weight: bold; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); color: white; padding: 20px 40px; border-radius: 50%; border: 4px solid #FF8C00; cursor: pointer; transition: all 0.3s; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center;">
+                            ٤
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="connectionFeedback"
+                style="text-align: center; margin-top: 20px; font-size: 20px; font-weight: bold; min-height: 30px;">
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="checkConnections()"
+                    style="padding: 15px 40px; background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%); color: white; border: none; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer;">
+                    تحقق من الإجابات ✓
+                </button>
+                <button onclick="clearConnections()"
+                    style="padding: 15px 40px; background: #ff5252; color: white; border: none; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; margin-right: 15px;">
+                    مسح الخطوط ✖️
+                </button>
+            </div>
+        </section>
+
+        <section class="instruction-box" style="margin-top: 50px;">
+            <div class="instruction-header">
+                <div class="instruction-badge">أتدرب <span class="emoji">📚</span></div>
+            </div>
+            <div class="instruction-text">
+                <strong>إرشادات للأهل:</strong>
+                <br><br>
+                • ساعدوا طفلكم على تعلم العد من ١ إلى ٤ من خلال قصة ممتعة أو لعبة تفاعلية.<br>
+                • استخدموا أشياء حقيقية من المنزل مثل: الفواكه، الألعاب، أو الأقلام لتكوين مجموعات من ١ إلى ٤.<br>
+                • شجعوا طفلكم على العد بصوت عالٍ أثناء ترتيب الأشياء.<br>
+                • امدحوا محاولاته وحفزوه على التحسن المستمر.
+            </div>
+        </section>
+
+        <section class="instruction-box">
+            <div class="instruction-header">
+                <div class="instruction-badge">أشارك <span class="emoji">🤝</span></div>
+            </div>
+            <div class="instruction-text">
+                <strong>أنشطة عائلية مقترحة:</strong>
+                <br><br>
+                • اجمعوا من ٢ إلى ٤ أفراد من العائلة للعب لعبة العد معاً.<br>
+                • استخدموا بطاقات ملونة أو مكعبات واطلبوا من طفلكم تكوين مجموعات بأعداد ١، ٢، ٣، أو ٤.<br>
+                • العبوا لعبة "اجمع واعد" حيث يجمع الطفل أشياء متشابهة ويعدها.<br>
+                • اجعلوا وقت التعلم ممتعاً ومليئاً بالتشجيع والمكافآت البسيطة.
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // نظام النقاط
+        let pointsEarned = {
+            number3: false,
+            number4: false
+        };
+
+        function updatePoints() {
+            const total = (pointsEarned.number3 ? 1 : 0) + (pointsEarned.number4 ? 1 : 0);
+            document.getElementById('totalPoints').textContent = total;
+
+            if (total === 2) {
+                setTimeout(() => {
+                    alert('🎉 مبروك! لقد حصلت على جميع النقاط! أنت رائع! 🌟');
+                }, 500);
+            }
+        }
+
+        // إعداد Canvas مع الرقم المنقط
+        function setupTracingCanvas(canvasId, number) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
+            const numberText = number === 3 ? '٣' : '٤';
+            const threshold = 60; // نسبة الإكمال المطلوبة
+
+            // إنشاء صورة مرجعية للرقم (للتحقق من المساحة)
+            const refCanvas = document.createElement('canvas');
+            refCanvas.width = canvas.width;
+            refCanvas.height = canvas.height;
+            const refCtx = refCanvas.getContext('2d');
+            refCtx.font = 'bold 150px Arial';
+            refCtx.textAlign = 'center';
+            refCtx.textBaseline = 'middle';
+            refCtx.fillStyle = 'black';
+            refCtx.fillText(numberText, refCanvas.width / 2, refCanvas.height / 2);
+
+            // إنشاء طبقة لتتبع المسار
+            const traceCanvas = document.createElement('canvas');
+            traceCanvas.width = canvas.width;
+            traceCanvas.height = canvas.height;
+            const traceCtx = traceCanvas.getContext('2d');
+
+            // رسم الرقم الخفيف في الخلفية
+            function drawBackground() {
+                ctx.font = 'bold 150px Arial';
+                ctx.fillStyle = 'rgba(189, 189, 189, 0.3)';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(numberText, canvas.width / 2, canvas.height / 2);
+            }
+
+            function redraw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawBackground();
+                ctx.drawImage(traceCanvas, 0, 0);
+            }
+
+            // إعدادات الرسم بالماوس
+            canvas.addEventListener('mousedown', () => {
+                drawing = true;
+            });
+
+            canvas.addEventListener('mouseup', () => {
+                drawing = false;
+                checkCompletion();
+            });
+
+            canvas.addEventListener('mouseout', () => {
+                drawing = false;
+            });
+
+            canvas.addEventListener('mousemove', draw);
+
+            // دعم اللمس
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                drawing = true;
+                draw(e.touches[0]);
+            });
+
+            canvas.addEventListener('touchend', () => {
+                drawing = false;
+                checkCompletion();
+            });
+
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                draw(e.touches[0]);
+            });
+
+            function draw(e) {
+                if (!drawing) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // رسم على طبقة التتبع
+                traceCtx.fillStyle = '#4CAF50';
+                traceCtx.beginPath();
+                traceCtx.arc(x, y, 12, 0, Math.PI * 2);
+                traceCtx.fill();
+
+                // إعادة الرسم
+                redraw();
+            }
+
+            function checkCompletion() {
+                const traceData = traceCtx.getImageData(0, 0, traceCanvas.width, traceCanvas.height);
+                const refData = refCtx.getImageData(0, 0, refCanvas.width, refCanvas.height);
+
+                let tracedPixels = 0;
+                let totalPixels = 0;
+
+                for (let i = 0; i < refData.data.length; i += 4) {
+                    if (refData.data[i + 3] > 0) {
+                        totalPixels++;
+                        if (traceData.data[i + 3] > 0) {
+                            tracedPixels++;
+                        }
+                    }
+                }
+
+                const percentage = (tracedPixels / totalPixels) * 100;
+
+                if (percentage >= threshold) {
+                    completeNumber();
+                }
+            }
+
+            function completeNumber() {
+                if ((number === 3 && pointsEarned.number3) || (number === 4 && pointsEarned.number4)) {
+                    return;
+                }
+
+                drawing = false;
+                const feedbackId = 'feedback' + number;
+                document.getElementById(feedbackId).innerHTML =
+                    '<span style="color: #4CAF50; font-size: 20px;">🎉 ممتاز! حصلت على نقطة! ⭐</span>';
+
+                if (number === 3) {
+                    pointsEarned.number3 = true;
+                } else {
+                    pointsEarned.number4 = true;
+                }
+                updatePoints();
+
+                // تأثير الاحتفال
+                canvas.style.borderColor = '#4CAF50';
+                setTimeout(() => {
+                    canvas.style.borderColor = '#2196F3';
+                }, 1000);
+
+                // رسم الرقم النهائي بالكامل باللون الأخضر
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#4CAF50';
+                ctx.font = 'bold 150px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(numberText, canvas.width / 2, canvas.height / 2);
+            }
+
+            // رسم الرقم الخفيف في البداية
+            drawBackground();
+        }
+
+        function resetNumber(canvasId, number) {
+            if (number === 3) {
+                pointsEarned.number3 = false;
+            } else {
+                pointsEarned.number4 = false;
+            }
+            updatePoints();
+
+            const feedbackId = 'feedback' + number;
+            document.getElementById(feedbackId).innerHTML = '';
+
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            setupTracingCanvas(canvasId, number);
+        }
+
+        // تهيئة Canvas
+        setupTracingCanvas('canvas3', 3);
+        setupTracingCanvas('canvas4', 4);
+
+        // التحقق من الإجابات
+        const attempts = {};
+
+        function checkAnswer(input) {
+            const correctAnswer = input.dataset.answer;
+            const userAnswer = input.value;
+            const feedback = input.parentElement.querySelector('.feedback');
+            const questionId = input.parentElement.innerHTML;
+
+            if (!attempts[questionId]) {
+                attempts[questionId] = 0;
+            }
+
+            if (userAnswer == correctAnswer) {
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+                feedback.innerHTML = '<span style="color: #4CAF50;">✓ إجابة صحيحة! أحسنت 🎉</span>';
+                feedback.style.color = '#4CAF50';
+            } else {
+                attempts[questionId]++;
+                input.classList.remove('correct');
+                input.classList.add('incorrect');
+
+                if (attempts[questionId] >= 2) {
+                    feedback.innerHTML = '<span style="color: #ff9800;">⚠️ حاول مرة أخرى! عد الأشياء بعناية</span>';
+                } else {
+                    feedback.innerHTML = '<span style="color: #f44336;">✖ حاول مرة أخرى</span>';
+                }
+
+                setTimeout(() => {
+                    input.value = '';
+                    input.classList.remove('incorrect');
+                }, 1000);
+            }
+        }
+
+        // توصيل الصور بالأعداد
+        let selectedImage = null;
+        let selectedNumber = null;
+        const connections = [];
+
+        function selectItem(element, type) {
+            const allItems = document.querySelectorAll('.connect-item');
+
+            if (type === 'image') {
+                if (selectedImage === element) {
+                    selectedImage.classList.remove('selected');
+                    selectedImage = null;
+                } else {
+                    allItems.forEach(item => {
+                        if (item.parentElement === element.parentElement) {
+                            item.classList.remove('selected');
+                        }
+                    });
+                    selectedImage = element;
+                    element.classList.add('selected');
+                }
+            } else {
+                if (selectedNumber === element) {
+                    selectedNumber.classList.remove('selected');
+                    selectedNumber = null;
+                } else {
+                    allItems.forEach(item => {
+                        if (item.parentElement === element.parentElement) {
+                            item.classList.remove('selected');
+                        }
+                    });
+                    selectedNumber = element;
+                    element.classList.add('selected');
+                }
+            }
+
+            if (selectedImage && selectedNumber) {
+                drawConnection(selectedImage, selectedNumber);
+                connections.push({
+                    image: selectedImage,
+                    number: selectedNumber,
+                    imageValue: selectedImage.dataset.value,
+                    numberValue: selectedNumber.dataset.value
+                });
+                selectedImage.classList.remove('selected');
+                selectedNumber.classList.remove('selected');
+                selectedImage = null;
+                selectedNumber = null;
+            }
+        }
+
+        function drawConnection(from, to) {
+            const svg = document.getElementById('connectionSVG');
+            const fromRect = from.getBoundingClientRect();
+            const toRect = to.getBoundingClientRect();
+            const svgRect = svg.getBoundingClientRect();
+
+            const x1 = fromRect.right - svgRect.left;
+            const y1 = fromRect.top + fromRect.height / 2 - svgRect.top;
+            const x2 = toRect.left - svgRect.left;
+            const y2 = toRect.top + toRect.height / 2 - svgRect.top;
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', x1);
+            line.setAttribute('y1', y1);
+            line.setAttribute('x2', x2);
+            line.setAttribute('y2', y2);
+            line.setAttribute('stroke', '#2196F3');
+            line.setAttribute('stroke-width', '4');
+            line.setAttribute('stroke-linecap', 'round');
+
+            svg.appendChild(line);
+        }
+
+        function checkConnections() {
+            const feedback = document.getElementById('connectionFeedback');
+
+            if (connections.length === 0) {
+                feedback.innerHTML = '<span style="color: #ff9800;">⚠️ يرجى توصيل الصور بالأعداد أولاً!</span>';
+                return;
+            }
+
+            let allCorrect = true;
+            let correctCount = 0;
+
+            // التحقق من كل توصيلة
+            connections.forEach((conn, index) => {
+                const imageDiv = conn.image.querySelector('div');
+                const numberDiv = conn.number.querySelector('div');
+
+                if (conn.imageValue === conn.numberValue) {
+                    // توصيلة صحيحة - لون أخضر
+                    imageDiv.style.borderColor = '#4CAF50';
+                    imageDiv.style.backgroundColor = '#E8F5E9';
+                    numberDiv.style.borderColor = '#4CAF50';
+                    correctCount++;
+                } else {
+                    // توصيلة خاطئة - لون أحمر
+                    imageDiv.style.borderColor = '#f44336';
+                    imageDiv.style.backgroundColor = '#FFEBEE';
+                    numberDiv.style.borderColor = '#f44336';
+                    allCorrect = false;
+                }
+            });
+
+            // تغيير لون الخطوط
+            const svg = document.getElementById('connectionSVG');
+            const lines = svg.querySelectorAll('line');
+            connections.forEach((conn, index) => {
+                if (lines[index]) {
+                    if (conn.imageValue === conn.numberValue) {
+                        lines[index].setAttribute('stroke', '#4CAF50');
+                    } else {
+                        lines[index].setAttribute('stroke', '#f44336');
+                    }
+                }
+            });
+
+            // عرض النتيجة
+            if (allCorrect) {
+                feedback.innerHTML = '<span style="color: #4CAF50;">🎉 ممتاز! جميع الإجابات صحيحة! أحسنت 👏</span>';
+            } else {
+                feedback.innerHTML = `<span style="color: #f44336;">❌ لديك ${correctCount} من ${connections.length} إجابات صحيحة. حاول مرة أخرى!</span>`;
+            }
+        }
+
+        function clearConnections() {
+            const svg = document.getElementById('connectionSVG');
+            svg.innerHTML = '';
+            connections.length = 0;
+            selectedImage = null;
+            selectedNumber = null;
+
+            const feedback = document.getElementById('connectionFeedback');
+            feedback.innerHTML = '';
+
+            // إعادة تعيين الألوان
+            document.querySelectorAll('.connect-item').forEach(item => {
+                item.classList.remove('selected');
+                const div = item.querySelector('div');
+                div.style.borderColor = '#ddd';
+                div.style.backgroundColor = 'white';
+            });
+
+            // إعادة تعيين لون الأرقام
+            document.querySelectorAll('.connect-item[data-value]').forEach(item => {
+                const div = item.querySelector('div');
+                if (div.textContent.includes('٣') || div.textContent.includes('٤')) {
+                    div.style.borderColor = '#FF8C00';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
